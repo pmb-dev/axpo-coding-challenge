@@ -30,13 +30,14 @@ public class EnergyBalanceCalculator {
         return total;
     }
 
-    // INCOMPLETE - Calculation logic missing
     public boolean isBalanced(){
-
-        return false;
+        double total = calculateTotal();
+        // Calculate the 5%
+        double margin = Math.abs(targetBalance * 0.05);
+        // If the different equals the margin or is lower, returns true
+        return Math.abs(total - targetBalance) <= margin;
     }
 
-    // BUG 2 - Division by zero possible
     public double getAverageProduction(){
         if(readings == null || readings.isEmpty()){
             return 0;

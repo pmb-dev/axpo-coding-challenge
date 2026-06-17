@@ -9,20 +9,22 @@ public class EnergyBalanceCalculator {
     private double targetBalance;
 
     public EnergyBalanceCalculator(List<EnergyReading> readings, double target){
+        // Check if the readings list provided is not null
         if(readings == null) {
-            this.readings = new ArrayList<>();
-        } else {
-            this.readings = readings;
+            throw new IllegalArgumentException("Readings list cannot be null");
         }
+        this.readings = readings;
         this.targetBalance = target;
     }
 
     public double calculateTotal(){
         double total = 0;
+        // Check if readings list is null or empty
         if(readings == null || readings.isEmpty()){
             return total;
         }
         for(EnergyReading reading:readings){
+            // Check if the current reading is null, if not, add the MWh
             if(reading != null) {
                 total += reading.getMWh();
             }
@@ -39,16 +41,25 @@ public class EnergyBalanceCalculator {
     }
 
     public double getAverageProduction(){
+        // Check if readings list is null or empty
         if(readings == null || readings.isEmpty()){
-            return 0;
+            throw new IllegalStateException("Cannot calculate average: readings list is empty");
         }
         double total = calculateTotal();
         return total / readings.size();
     }
 
-    // INCOMPLETE - Exception handling missing
-    public List<EnergyReading> getReadingAboveThreshold(double threshold) {
+    public List<EnergyReading> getReadingsAboveThreshold(double threshold) {
+        // Check if readings list is null or empty
+        if(readings == null || readings.isEmpty()){
+            throw new IllegalStateException("Cannot get readings above threshold: readings list is empty");
+        }
+        // Check if threshold is negative
+        if(threshold < 0){
+            throw new IllegalArgumentException("Threshold cannot be negative");
+        }
         return readings.stream()
+                .filter(r -> r != null) // Filter null values
                 .filter(r -> r.getMWh() > threshold)
                 .collect(Collectors.toList());
     }

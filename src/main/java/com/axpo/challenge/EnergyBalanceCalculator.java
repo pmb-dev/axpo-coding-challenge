@@ -1,5 +1,6 @@
 package com.axpo.challenge;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -8,15 +9,23 @@ public class EnergyBalanceCalculator {
     private double targetBalance;
 
     public EnergyBalanceCalculator(List<EnergyReading> readings, double target){
-        this.readings = readings;
+        if(readings == null) {
+            this.readings = new ArrayList<>();
+        } else {
+            this.readings = readings;
+        }
         this.targetBalance = target;
     }
 
-    // BUG 1 - Null values
     public double calculateTotal(){
         double total = 0;
+        if(readings == null || readings.isEmpty()){
+            return total;
+        }
         for(EnergyReading reading:readings){
-            total += reading.getMWh();
+            if(reading != null) {
+                total += reading.getMWh();
+            }
         }
         return total;
     }
@@ -29,6 +38,9 @@ public class EnergyBalanceCalculator {
 
     // BUG 2 - Division by zero possible
     public double getAverageProduction(){
+        if(readings == null || readings.isEmpty()){
+            return 0;
+        }
         double total = calculateTotal();
         return total / readings.size();
     }
